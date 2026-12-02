@@ -142,6 +142,33 @@
     #btn-connect    { background: var(--green-dim); color: #fff; }
     #btn-disconnect { background: #21262d; color: var(--red); border: 1px solid var(--red); }
     #btn-clear      { background: #21262d; color: var(--muted); border: 1px solid var(--border); margin-left: auto; }
+    #btn-lead-ok {background: var(--green-dim); color: #fff;}
+    #btn-power-on {
+        background: var(--green-dim);
+        color: #fff;
+    }
+
+    #btn-power-off {
+        background: #21262d;
+        color: var(--red);
+        border: 1px solid var(--red);
+    }
+
+    #btn-power-status {
+        background: #21262d;
+        color: var(--blue);
+        border: 1px solid var(--border);
+    }
+
+    #power-status {
+        font-size: 0.85rem;
+        color: var(--muted);
+    }
+    #lead-status {
+        margin-top: 12px;
+        font-size: 0.85rem;
+        color: var(--muted);
+    }
 
     /* Device info */
     .info-grid {
@@ -207,7 +234,9 @@
       font-weight: 600;
       padding: 8px 20px;
     }
+     
 
+    
     /* ── DDS Signal Generator Card ──────────────────────────────────────────── */
 
     /* Channel selector */
@@ -571,6 +600,45 @@
   </div>
 </div>
 
+
+   <!-- DDS Power Control -->
+    <div class="card" id="power-card">
+      <h2>Daughtercard Power</h2>
+
+      <p id="power-status">
+        Power status: Unknown
+      </p>
+
+      <div class="btn-row">
+        <button id="btn-power-on" disabled>
+          Request Power ON
+        </button>
+
+        <button id="btn-power-off" disabled>
+          Request Power OFF
+        </button>
+
+        <button id="btn-power-status" disabled>
+          Refresh Status
+        </button>
+      </div>
+    </div>
+
+    <!-- Lead Connection Confirmation -->
+<div class="card" id="lead-card">
+  <h2>Lead Connection</h2>
+
+  <div class="btn-row">
+    <button id="btn-lead-ok" disabled>
+      Confirm Leads Connected
+    </button>
+  </div>
+
+  <p id="lead-status">
+    Awaiting lead confirmation
+  </p>
+</div>
+
 <!-- DDS Signal Generator -->
 <div class="card" id="dac-card">
   <h2>DDS Signal Generator — Per-Channel Control</h2>
@@ -638,17 +706,17 @@
     <span class="wave-preview-label" id="wave-preview-label">SINE · 1000 Hz · 0.00 mA</span>
   </div>
 
-  <!-- Frequency control — 500 Hz to 10 kHz -->
+  <!-- Frequency control — 500 Hz to 30 kHz -->
   <div class="dac-slider-section">
     <div class="slider-header">
       <span class="slider-label">Frequency</span>
       <div class="slider-value-group">
         <input id="freq-number" class="slider-number-input" type="number"
-               min="500" max="10000" step="1" value="1000" disabled />
+               min="500" max="30000" step="1" value="1000" disabled />
         <span class="slider-unit">Hz</span>
       </div>
     </div>
-    <input id="freq-slider" type="range" min="500" max="10000" step="1" value="1000" disabled />
+    <input id="freq-slider" type="range" min="500" max="30000" step="1" value="1000" disabled />
     <div class="preset-row">
       <button class="preset-btn freq-preset" data-freq="500"   disabled>500 Hz</button>
       <button class="preset-btn freq-preset" data-freq="1000"  disabled>1 kHz</button>
@@ -656,6 +724,8 @@
       <button class="preset-btn freq-preset" data-freq="5000"  disabled>5 kHz</button>
       <button class="preset-btn freq-preset" data-freq="7500"  disabled>7.5 kHz</button>
       <button class="preset-btn freq-preset" data-freq="10000" disabled>10 kHz</button>
+      <button class="preset-btn freq-preset" data-freq="20000" disabled>20 kHz</button>
+      <button class="preset-btn freq-preset" data-freq="30000" disabled>30 kHz</button>
     </div>
   </div>
 
@@ -665,17 +735,23 @@
       <span class="slider-label">Amplitude</span>
       <div class="slider-value-group">
         <input id="amp-number" class="slider-number-input" type="number"
-               min="0" max="2" step="0.01" value="0.00" disabled />
+               min="0" max="5" step="0.01" value="0.00" disabled />
         <span class="slider-unit">mA</span>
       </div>
     </div>
-    <input id="amp-slider" type="range" min="0" max="2" step="0.01" value="0" disabled />
+    <input id="amp-slider" type="range" min="0" max="5" step="0.01" value="0" disabled />
     <div class="preset-row">
       <button class="preset-btn amp-preset" data-amp="0.00" disabled>0 mA</button>
       <button class="preset-btn amp-preset" data-amp="0.50" disabled>0.5 mA</button>
       <button class="preset-btn amp-preset" data-amp="1.00" disabled>1 mA</button>
       <button class="preset-btn amp-preset" data-amp="1.50" disabled>1.5 mA</button>
       <button class="preset-btn amp-preset" data-amp="2.00" disabled>2 mA</button>
+      <button class="preset-btn amp-preset" data-amp="2.50" disabled>2.5 mA</button>
+      <button class="preset-btn amp-preset" data-amp="3.00" disabled>3 mA</button>
+      <button class="preset-btn amp-preset" data-amp="3.50" disabled>3.5 mA</button>
+      <button class="preset-btn amp-preset" data-amp="4.00" disabled>4 mA</button>
+      <button class="preset-btn amp-preset" data-amp="4.50" disabled>4.5 mA</button>
+      <button class="preset-btn amp-preset" data-amp="5.00" disabled>5 mA</button>
     </div>
   </div>
 
@@ -722,6 +798,65 @@
 
 <script>
   'use strict';
+/* UPDATED FOR POWER CONTROL */
+
+const powerOnBtn =
+  document.getElementById("btn-power-on");
+const powerOffBtn =
+  document.getElementById("btn-power-off");
+const powerStatusBtn =
+  document.getElementById("btn-power-status");
+const powerStatus =
+  document.getElementById("power-status");
+
+async function sendPowerRequest(command) {
+  if (!rxChar) {
+    log("ERR", "ESP32 not connected");
+    return;
+  }
+
+  try {
+    const data = new TextEncoder().encode(command);
+    await rxChar.writeValueWithoutResponse(data);
+
+    log("TX", command);
+    powerStatus.textContent =
+      "Request sent; awaiting ESP32 response";
+  } catch (err) {
+    log("ERR", "Power request failed: " + err.message);
+  }
+}
+
+powerOnBtn.addEventListener("click", () =>
+  sendPowerRequest("PWR ON")
+);
+
+powerOffBtn.addEventListener("click", () =>
+  sendPowerRequest("PWR OFF")
+);
+
+powerStatusBtn.addEventListener("click", () =>
+  sendPowerRequest("PWR STATUS")
+);
+
+function updatePowerControls(connected) {
+  powerOnBtn.disabled = !connected;
+  powerOffBtn.disabled = !connected;
+  powerStatusBtn.disabled = !connected;
+
+  if (!connected) {
+    powerStatus.textContent = "Power status: Unknown";
+  }
+}
+
+
+
+
+
+
+
+
+
 
   /* ── NUS UUIDs — must match main.c ───────────────────────────────────── */
   const NUS_SERVICE = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
@@ -730,11 +865,11 @@
 
   /* ── Frequency range limits ───────────────────────────────────────────── */
   const FREQ_MIN = 500;
-  const FREQ_MAX = 10000;
+  const FREQ_MAX = 30000;
 
   /* ── Amplitude range limits ───────────────────────────────────────────── */
   const AMP_MIN = 0.00;
-  const AMP_MAX = 2.00;
+  const AMP_MAX = 5.00;
 
   /* ── State ────────────────────────────────────────────────────────────── */
   let bleDevice  = null;
@@ -757,6 +892,8 @@
   const infoMtu       = document.getElementById('info-mtu');
   const channelSelect = document.getElementById('channel-select');
   const channelBadge  = document.getElementById('channel-badge');
+  const btnLeadOk = document.getElementById('btn-lead-ok');
+  const leadStatus = document.getElementById('lead-status');
 
   /* ── Logging ──────────────────────────────────────────────────────────── */
   function log(tag, msg) {
@@ -793,12 +930,18 @@
     btnSend.disabled     = !connected;
     msgInput.disabled    = !connected;
     deviceCard.style.display = connected ? '' : 'none';
+    btnLeadOk.disabled = !connected;
+
+    if (!connected) {
+      leadStatus.textContent = 'Awaiting lead confirmation';
+    }
     if (!connected) {
       infoName.textContent = '—';
       infoId.textContent   = '—';
       infoMtu.textContent  = '—';
     }
     setDacPanelEnabled(connected);
+    updatePowerControls(connected);
   }
 
   /* ── Connect ──────────────────────────────────────────────────────────── */
@@ -875,10 +1018,44 @@
     bleDevice  = null;
   }
 
+  function updateLeadStatus(msg) {
+      if (msg.startsWith('FAULT ACTIVE')) {
+          leadStatus.textContent = 'System fault — reset required';
+          leadStatus.style.color = 'var(--red)';
+          btnLeadOk.disabled = true;
+          return;
+      }
+      if (msg === 'LEAD PENDING') {
+          leadStatus.textContent =
+              'Checking lead connection...';
+          leadStatus.style.color = 'var(--orange)';
+
+      } else if (msg === 'LEAD CHECK PASSED') {
+          leadStatus.textContent =
+              'Lead sensor reports connecbtnted';
+          leadStatus.style.color = 'var(--green)';
+
+      } else if (msg.startsWith('LEAD ERR')) {
+          leadStatus.textContent = msg;
+          leadStatus.style.color = 'var(--red)';
+
+      } else if (msg === 'LEAD OK') {
+          leadStatus.textContent =
+              'Lead confirmation accepted';
+          leadStatus.style.color = 'var(--green)';
+      }
+  }
+
   /* ── Receive data from ESP32 (TX characteristic notifications) ─────────── */
   function onNotify(event) {
     const decoder = new TextDecoder('utf-8');
     const value   = decoder.decode(event.target.value);
+    updateLeadStatus(value);
+
+    //UPDATED 
+    if (value.startsWith("PWR ")) {
+      powerStatus.textContent = value;
+    }
 
     let tag = 'RX';
     if (value.startsWith('HB#'))  tag = 'HB';
@@ -1020,7 +1197,7 @@
 
     const chLabel = currentChannel === 'ALL' ? 'ALL CH' : `CH ${currentChannel}`;
     wavePreviewLbl.textContent =
-      `${chLabel} · ${currentWave} · ${currentFreq} Hz · ${currentAmp.toFixed(2)} mA`;
+      `${chLabel} · ${currentWave} · ${currentFreq} Hz · ${currentAmp.toFixed(5)} mA`;
   }
 
   function resizeCanvas() {
@@ -1031,7 +1208,7 @@
 
   window.addEventListener('resize', resizeCanvas);
 
-  /* ── Frequency controls (500 Hz – 10 kHz) ───────────────────────────── */
+  /* ── Frequency controls (500 Hz – 30 kHz) ───────────────────────────── */
   function applyFreq(val, sendNow) {
     val = Math.max(FREQ_MIN, Math.min(FREQ_MAX, parseInt(val, 10) || FREQ_MIN));
     currentFreq           = val;
@@ -1058,7 +1235,7 @@
     btn.addEventListener('click', () => applyFreq(btn.dataset.freq, true));
   });
 
-  /* ── Amplitude controls (0 – 2 mA) ──────────────────────────────────── */
+  /* ── Amplitude controls (0 – 5 mA) ──────────────────────────────────── */
   function applyAmp(val, sendNow) {
     val = Math.max(AMP_MIN, Math.min(AMP_MAX, parseFloat(val) || 0));
     currentAmp           = val;
@@ -1067,9 +1244,9 @@
     drawWaveform();
     clearTimeout(ampSendTimer);
     if (sendNow) {
-      sendCmd(ddsPrefix() + 'AMP ' + val.toFixed(2));
+      sendCmd(ddsPrefix() + 'AMP ' + val.toFixed(5));
     } else {
-      ampSendTimer = setTimeout(() => sendCmd(ddsPrefix() + 'AMP ' + val.toFixed(2)), 300);
+      ampSendTimer = setTimeout(() => sendCmd(ddsPrefix() + 'AMP ' + val.toFixed(5)), 300);
     }
   }
 
@@ -1126,7 +1303,7 @@
 
     drawWaveform();
     dacStatusLine.textContent =
-      `CH${ch}: ${currentFreq} Hz · ${wave} · ${currentAmp.toFixed(2)} mA · ${state}`;
+      `CH${ch}: ${currentFreq} Hz · ${wave} · ${currentAmp.toFixed(5)} mA · ${state}`;
   }
 
   /* ── Enable / disable all DDS controls ──────────────────────────────── */
@@ -1159,6 +1336,38 @@
   } else {
     log('INFO', 'Web Bluetooth available. Click Connect to scan for "R2D2".');
   }
+
+
+btnLeadOk.addEventListener('click', async () => {
+
+    if (!rxChar || !gattServer?.connected) {
+        return;
+    }
+
+    try {
+        const command = 'LEAD_OK';
+
+        leadStatus.textContent =
+            'Confirmation requested';
+
+        leadStatus.style.color = 'var(--orange)';
+
+        await rxChar.writeValue(
+            new TextEncoder().encode(command)
+        );
+
+        log('TX', command);
+
+    } catch (err) {
+        log('ERR', err.message);
+
+        leadStatus.textContent =
+            'Confirmation request failed';
+
+        leadStatus.style.color = 'var(--red)';
+    }
+});
+
 
   requestAnimationFrame(resizeCanvas);
 </script>
