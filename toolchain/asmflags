@@ -1,0 +1,5 @@
+"-specs=C:/Users/kazia/OneDrive/Desktop/ESP32_S3_Brainstim_FW/build/bootloader/specs/picolibc.specs"
+-mlongcalls
+-fno-builtin-memcpy
+-fno-builtin-memset
+-fno-builtin-bzero
