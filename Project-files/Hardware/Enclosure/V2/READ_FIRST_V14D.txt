@@ -1,0 +1,26 @@
+NEUROSINE V14D — REVIEW AND GUIDE FIT TEST ONLY
+
+This separate revision preserves V14C. Do not treat it as a final print release, a verified mechanical assembly, or a safety-approved electrical/clinical enclosure.
+
+WHAT CHANGED
+- The four motherboard supports are rectangular up to the original PCB seating plane, with their existing clearance notches preserved. The four 3.0 mm diameter, 4.0 mm deep blind holes remain at their existing centers.
+- The former thin top capture lip was removed. The matching screwless lid slides from the front/open end on two concealed L-shaped guides below the rim; the lid's exterior top is at the former wall-top height. The rear panel, its lettering, 12.5 mm channel holes, other mounting holes and other unrelated body features remain unchanged.
+- The channel roof is nominally 2.3 mm thick. Each lid tongue is 2.0 mm high in a 2.4 mm slot, with nominal 0.2 mm vertical clearance above and below. Horizontal clearances at the guides are also nominally 0.2 mm. These are CAD values, not measured printed fit or strength.
+
+CHECKED IN CAD
+- The seated body, lid and rear panel show no positive-volume overlap. At sampled positions from fully seated to 150 mm out, the lid clears the body and rear panel in the opening direction.
+- The captured guides stop the modeled lid lifting or moving sideways after the nominal clearance is taken up. They do NOT latch the lid lengthwise: it can slide out of the opening. A positive screwless end latch is not yet designed or tested.
+- The extended supports and the seated lid did not intersect the modeled motherboard or daughtercards. Motherboard height and port alignment remain unchanged.
+- Body, lid and rear panel solids were valid; their STL meshes were watertight. A relocated SOLIDWORKS assembly reopened with all 12 components resolved. This is a sampled CAD check, not a physical strength, retention or printability test.
+
+IMPORTANT REMAINING ISSUES
+- The lid has no positive endwise latch and its real retention is unknown. Do not rely on it to stay closed during handling.
+- The hidden slots and lid tongues have overhangs and tight nominal clearance. In Bambu Studio, inspect sliced layers for sagging, trapped support and fused/undersized openings. Print the small guide coupons first with the same material, orientation and settings; adjust only after measuring the fit. The guide/body coupon can stand on its flat cut bottom; orient the lid coupon with its broad outer face down. No slicer preview or physical print has been verified in this revision.
+- A 3 mm test fastener intersects the smaller modeled holes in the motherboard and all four daughtercards. Do not force fasteners or alter PCBs without confirming the board layout and fastener plan.
+- The lower daughtercards still clash on the tested straight insertion path. The OLED window has a nominal 0.75 mm web to its enlarged mounting holes, channel pairs have 1.7 mm webs, the provisional battery has a 0.5 mm side gap, and the lid-to-rear joint has zero nominal gap. Real components, wiring, print tolerances and strength remain unverified.
+
+FILES
+- V14D_fit_check_REVIEW.SLDASM plus all V14D_*.SLDPRT files form the SOLIDWORKS assembly. Extract the entire folder together. Parts are imported geometry, not feature-history models.
+- V14D_enclosure_body_REVIEW.stl is the body for Bambu Studio; V14D_sliding_top_REVIEW.stl and V14D_lettered_back_REVIEW.stl are its matching panels. STL units are millimetres.
+- V14D_guide_coupon_body.stl and V14D_guide_coupon_lid.stl are matching 20 mm slices of the actual guide and lid. Print and test these before considering a full enclosure print.
+- STEP files are provided for CAD interchange, including the complete fit-check assembly.

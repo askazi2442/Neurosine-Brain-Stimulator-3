@@ -16,10 +16,12 @@ This folder contains non-firmware documentation and design files for the NeuroSi
 - [Bills of materials](Hardware/BOM/)
 - [High-power-enable schematic](Hardware/Schematics/)
 - [Enclosure models and print files](Hardware/Enclosure/)
+- [V2 enclosure review files](Hardware/Enclosure/V2/) — read `READ_FIRST_V14D.txt` before use; this version is not a final print release.
 - [Howland-pump simulations](Simulation/)
+- [Additional LTspice and PSpice files](Simulation/Additional-LTSpice/)
 - [Demonstration videos](Videos/)
 
-The simulation files retain their original absolute path to the OPA445 library; update it for your system if needed. The presentations retain their original Google Drive links, whose access permissions may differ from this repository's.
+The simulation files retain original absolute paths that may need updating on your system. Some logs and netlists contain local file paths. The presentations retain their original Google Drive links, whose access permissions may differ from this repository's. Two oversized source files are not included here: a simulation `.raw` file and a testing video.
 
 ## KiCad hardware archives
 
